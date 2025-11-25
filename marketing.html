@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing Copy Generator</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      min-height: 100vh;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      border-radius: 20px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+      max-width: 650px;
+      width: 100%;
+      padding: 40px;
+    }
+
+    h1 {
+      color: #667eea;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 1.9em;
+    }
+
+    h3 {
+      color: #667eea;
+      margin-top: 25px;
+      margin-bottom: 15px;
+      font-size: 1.3em;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 0.95em;
+    }
+
+    input[type="text"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 15px;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1em;
+      transition: all 0.3s ease;
+      font-family: inherit;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #667eea;
+      box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 80px;
+    }
+
+    button[type="submit"] {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 1.1em;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      margin-top: 10px;
+    }
+
+    button[type="submit"]:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+    }
+
+    button[type="submit"]:active {
+      transform: translateY(0);
+    }
+
+    button[type="submit"]:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .divider {
+      margin: 30px 0;
+      border: none;
+      border-top: 2px solid #f0f0f0;
+    }
+
+    #result {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 1.1em;
+      color: #667eea;
+      font-weight: 600;
+    }
+
+    #copy-variations {
+      margin-top: 20px;
+    }
+
+    #copy-variations ol {
+      margin-left: 20px;
+      line-height: 1.8;
+    }
+
+    #copy-variations ol li {
+      margin-bottom: 15px;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 8px;
+      border-left: 4px solid #667eea;
+      position: relative;
+    }
+
+    .copy-button {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #667eea;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.85em;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .copy-button:hover {
+      background: #764ba2;
+      transform: scale(1.05);
+    }
+
+    .copy-button.copied {
+      background: #10b981;
+    }
+
+    .loader {
+      display: none;
+      margin: 30px auto;
+      border: 5px solid #f3f3f3;
+      border-top: 5px solid #667eea;
+      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      animation: spin 1s linear infinite;
+    }
+
+    .loader.active {
+      display: block;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .error {
+      color: #e74c3c;
+      background: #ffe6e6;
+      padding: 15px;
+      border-radius: 8px;
+      margin-top: 20px;
+    }
+
+    pre {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9em;
+      margin-top: 15px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📝 Marketing Copy Generator</h1>
+
+    <form id="marketing-form">
+      <div class="form-group">
+        <label>Product Name:</label>
+        <input type="text" id="product_name" required placeholder="e.g., FitPro Gym Membership">
+      </div>
+
+      <div class="form-group">
+        <label>Key Features (comma-separated or sentence):</label>
+        <textarea id="key_features" placeholder="e.g., 24/7 access, personal training, swimming pool"></textarea>
+      </div>
+
+      <div class="form-group">
+        <label>Target Audience:</label>
+        <select id="target_audience_select">
+          <option value="">-- Select Audience --</option>
+          <option value="Gym beginners">Gym beginners</option>
+          <option value="College students">College students</option>
+          <option value="IT professionals">IT professionals</option>
+          <option value="Freelancers">Freelancers</option>
+          <option value="Startup founders">Startup founders</option>
+        </select>
+        <input type="text" id="target_audience_input" placeholder="Or type custom audience" style="margin-top: 10px;">
+      </div>
+
+      <div class="form-group">
+        <label>Tone:</label>
+        <input type="text" id="tone" required placeholder="e.g., casual, professional, energetic">
+      </div>
+
+      <div class="form-group">
+        <label>Platform:</label>
+        <select id="platform" required>
+          <option value="instagram">Instagram</option>
+          <option value="facebook">Facebook</option>
+          <option value="twitter">Twitter / X</option>
+          <option value="linkedin">LinkedIn</option>
+          <option value="pinterest">Pinterest</option>
+          <option value="youtube">YouTube</option>
+          <option value="website">Website</option>
+          <option value="email">Email</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Length:</label>
+        <input type="text" id="length" required placeholder="e.g., short, medium, long, 2 lines, 50 words">
+      </div>
+
+      <button type="submit" id="submit-btn">Generate Marketing Copy</button>
+    </form>
+
+    <hr class="divider">
+
+    <div class="loader" id="loader"></div>
+    <div id="result"></div>
+    <div id="copy-variations"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('marketing-form');
+    const resultDiv = document.getElementById('result');
+    const copyContainer = document.getElementById('copy-variations');
+    const loader = document.getElementById('loader');
+    const submitBtn = document.getElementById('submit-btn');
+
+    // Copy to clipboard function
+    function copyToClipboard(text, button) {
+      navigator.clipboard.writeText(text).then(() => {
+        const originalText = button.textContent;
+        button.textContent = '✓ Copied!';
+        button.classList.add('copied');
+        
+        setTimeout(() => {
+          button.textContent = originalText;
+          button.classList.remove('copied');
+        }, 2000);
+      }).catch(err => {
+        console.error('Failed to copy:', err);
+      });
+    }
+
+    form.addEventListener('submit', async function (event) {
+      event.preventDefault();
+
+      // Show loader and clear previous results
+      loader.classList.add('active');
+      resultDiv.textContent = "";
+      copyContainer.innerHTML = "";
+      submitBtn.disabled = true;
+
+      // Target audience: prefer custom input, else dropdown
+      const targetAudience =
+        document.getElementById('target_audience_input').value ||
+        document.getElementById('target_audience_select').value;
+
+      const payload = {
+        product_name: document.getElementById('product_name').value,
+        key_features: document.getElementById('key_features').value || null,
+        target_audience: targetAudience,
+        tone: document.getElementById('tone').value,
+        platform: document.getElementById('platform').value,
+        length: document.getElementById('length').value
+      };
+
+      try {
+        const response = await fetch('https://image-backend-2lqz.onrender.com/marketing/marketing_copy_generator', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await response.json();
+
+        // Hide loader
+        loader.classList.remove('active');
+        submitBtn.disabled = false;
+
+        if (response.ok && Array.isArray(data.variations) && data.variations.length > 0) {
+          resultDiv.textContent = "✅ Marketing copy generated successfully!";
+
+          const heading = document.createElement('h3');
+          heading.textContent = "Copy Variations:";
+          copyContainer.appendChild(heading);
+
+          const list = document.createElement('ol');
+          data.variations.forEach((text, index) => {
+            const li = document.createElement('li');
+            li.textContent = text;
+            li.style.paddingRight = '80px'; // Make room for button
+            
+            // Add copy button
+            const copyBtn = document.createElement('button');
+            copyBtn.textContent = 'Copy';
+            copyBtn.className = 'copy-button';
+            copyBtn.onclick = (e) => {
+              e.preventDefault();
+              copyToClipboard(text, copyBtn);
+            };
+            
+            li.appendChild(copyBtn);
+            list.appendChild(li);
+          });
+          copyContainer.appendChild(list);
+        } else {
+          resultDiv.innerHTML = '<div class="error">❌ Error generating marketing content</div>';
+          const pre = document.createElement('pre');
+          pre.textContent = JSON.stringify(data, null, 2);
+          copyContainer.appendChild(pre);
+        }
+      } catch (error) {
+        loader.classList.remove('active');
+        submitBtn.disabled = false;
+        resultDiv.innerHTML = '<div class="error">❌ Request failed: ' + error.message + '</div>';
+      }
+    });
+  </script>
+</body>
+</html>

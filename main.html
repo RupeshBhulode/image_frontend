@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoMater - Main</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 650px;
+      background: white;
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .brand {
+      font-size: 2.5em;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.05em;
+      color: #6b7280;
+      font-weight: 500;
+    }
+
+    .buttons-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 30px;
+    }
+
+    @media (min-width: 640px) {
+      .buttons-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .nav-button {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 20px;
+      border-radius: 12px;
+      border: 2px solid #e0e0e0;
+      background: white;
+      color: #333;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-align: center;
+      min-height: 130px;
+    }
+
+    .nav-button:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(102, 126, 234, 0.25);
+      border-color: #667eea;
+      background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+    }
+
+    .nav-button:active {
+      transform: translateY(-2px);
+    }
+
+    .nav-button-icon {
+      font-size: 2em;
+      margin-bottom: 12px;
+    }
+
+    .nav-button strong {
+      display: block;
+      font-size: 1.15em;
+      margin-bottom: 8px;
+      color: #667eea;
+      font-weight: 700;
+    }
+
+    .nav-button small {
+      display: block;
+      font-size: 0.9em;
+      color: #6b7280;
+      font-weight: 400;
+      line-height: 1.4;
+    }
+
+    .footer {
+      margin-top: 35px;
+      padding-top: 25px;
+      border-top: 2px solid #f0f0f0;
+      text-align: center;
+      font-size: 0.9em;
+      color: #9ca3af;
+      font-weight: 500;
+    }
+
+    .loader {
+      display: none;
+      margin: 20px auto;
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid #667eea;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">AutoMater</div>
+      <div class="subtitle">Pick a tool to start creating AI-powered content</div>
+    </div>
+
+    <div class="buttons-grid">
+      <a class="nav-button" href="image.html">
+        <div class="nav-button-icon">🎨</div>
+        <span>
+          <strong>Image Generator</strong>
+          <small>Create visuals from product data</small>
+        </span>
+      </a>
+
+      <a class="nav-button" href="marketing.html">
+        <div class="nav-button-icon">📝</div>
+        <span>
+          <strong>Marketing Copy</strong>
+          <small>Generate copy for any product</small>
+        </span>
+      </a>
+
+      <a class="nav-button" href="social.html">
+        <div class="nav-button-icon">📱</div>
+        <span>
+          <strong>Social Media Post</strong>
+          <small>Visuals for social platforms</small>
+        </span>
+      </a>
+
+      <a class="nav-button" href="ad.html">
+        <div class="nav-button-icon">🚀</div>
+        <span>
+          <strong>Ad Creator</strong>
+          <small>Ad-ready creatives from inputs</small>
+        </span>
+      </a>
+    </div>
+
+    <div class="footer">
+      AutoMater · Creative Automation Playground
+    </div>
+  </div>
+</body>
+</html>
